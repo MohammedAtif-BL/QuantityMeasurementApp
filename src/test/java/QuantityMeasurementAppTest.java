@@ -36,6 +36,22 @@
  *
  */
 
+/*
+ * Use Case 5: Conversion from one unit to another
+ * This test class validates the conversion functionality between different units of measurement.
+ *
+ * The Quantity Measurement Application now supports conversions between various units
+ * within the same measurement category.
+ *
+ * <p>
+ * Please ensure the original functionalities of comparison are intact while adding
+ * conversion features.
+ * Supported conversions include:
+ * - Length conversions (mm, cm, m, km, inch, feet, yard, mile)
+ * - Weight conversions (mg, gm, kg, tonne, pound, ounce)
+ * - Volume conversions (ml, litre, gallon, pint)
+ * - Temperature conversions (Celsius, Fahrenheit)
+ */
 
 import com.bridgelabz.qmapp.Length;
 import com.bridgelabz.qmapp.QuantityMeasurementApp;
@@ -172,6 +188,23 @@ public class QuantityMeasurementAppTest {
         Length a = new Length(100.0, Length.LengthUnit.CENTIMETERS);
         Length b = new Length(39.3701, Length.LengthUnit.INCHES);
         assertTrue(QuantityMeasurementApp.demonstrateLengthEquality(a, b));
+    }
+
+    @Test
+    public void convertFeetToInches() {
+        Length lengthInInches = QuantityMeasurementApp.demonstrateLengthConversion(
+                3.0, Length.LengthUnit.FEET, Length.LengthUnit.INCHES);
+        Length expectedLength = new Length(36.0, Length.LengthUnit.INCHES);
+        assertTrue(QuantityMeasurementApp.demonstrateLengthEquality(lengthInInches, expectedLength));
+    }
+
+    @Test
+    public void convertYardsToInchesUsingOverloadedMethod() {
+        Length lengthInYards = new Length(2.0, Length.LengthUnit.YARDS);
+        Length lengthInInches = QuantityMeasurementApp.demonstrateLengthConversion(
+                lengthInYards, Length.LengthUnit.INCHES);
+        Length expectedLength = new Length(72.0, Length.LengthUnit.INCHES);
+        assertTrue(QuantityMeasurementApp.demonstrateLengthEquality(lengthInInches, expectedLength));
     }
 
 }
