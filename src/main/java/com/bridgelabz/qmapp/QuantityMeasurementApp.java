@@ -1,110 +1,74 @@
 /**
- * QuantityMeasurementApp - UC2: Inches measurement equality
+ * QuantityMeasurementAppUC3 - Unified Quantity Measurement System
  *
- * This class is responsible for checking the equality of two numerical values
- * measured in inches in the Quantity Measurement Application.
+ * This class addresses the DRY (Don't Repeat Yourself) principle violations
+ * present in the previous implementation where separate Feet and Inches classes
+ * contained nearly identical code with:
+ * - Identical constructor patterns
+ * - Duplicate equals() method implementations
+ * - Redundant validation logic
  *
+ * UC3 introduces a unified approach to handle multiple units of length measurement
+ * by consolidating common functionality and eliminating code duplication.
+ * This refactoring promotes code reusability, maintainability, and scalability
+ * for adding new measurement units without repeating boilerplate code.
+ *
+ * @author Development Team
+ * @version 3.0
  */
 
 package com.bridgelabz.qmapp;
 
-import java.util.Objects;
-
 public class QuantityMeasurementApp {
-    // Inner class to represent Feet measurement
-    public static class Feet {
-        private final double value;
+    // Create a generic method to demonstrate Length equality check
+    public static boolean demonstrateLengthEquality(Length length1, Length length2) {
+        // Define boolean variable to hold equality result
+        boolean areEqual = length1.equals(length2);
 
-        public Feet(double value) {
-            this.value = value;
+        // Logic to check equality and print result
+        if (areEqual) {
+            System.out.println("The two length measurements are equal.");
+        } else {
+            System.out.println("The two length measurements are not equal.");
         }
-
-        /**
-         * Override equals() method to compare two Feet objects based on their value
-         *
-         * <p>Important Checks:</p>
-         * 1. Reference Check: If both references point to the same object, return true
-         * 2. Null Check: If the compared object is null, return false
-         * 3. Type Check: If the compared object is not of type Feet, return false
-         * 4. Value Comparison: Use Double.compare() to compare the double values for equality
-         *
-         * @param obj The object to compare with
-         * @return true if both Feet objects have the same value, false otherwise
-         */
-        @Override
-        public boolean equals(Object obj) {
-            if (this == obj) return true;
-            if (obj == null || getClass() != obj.getClass()) return false;
-            Feet feet = (Feet) obj;
-            return Double.compare(this.value, feet.value) == 0;
-        }
+        return areEqual;
     }
 
-    // Inner class to represent Inches measurement
-    public static class Inches {
-        private final double value;
-
-        public Inches(double value) {
-            this.value = value;
-        }
-
-        /**
-         * Override equals() method to compare two Inches objects based on their value
-         *
-         * <p>Important Checks:</p>
-         * 1. Reference Check: If both references point to the same object, return true
-         * 2. Null Check: If the compared object is null, return false
-         * 3. Type Check: If the compared object is not of type Inches, return false
-         * 4. Value Comparison: Use Double.compare() to compare the double values for equality
-         *
-         * @param object The object to compare with
-         * @return true if both Inches objects have the same value, false otherwise
-         */
-        @Override
-        public boolean equals(Object object) {
-            if (this == object) return true;
-            if (object == null || getClass() != object.getClass()) return false;
-            Inches inches = (Inches) object;
-            return Double.compare(this.value, inches.value) == 0;
-        }
-
-        @Override
-        public int hashCode() {
-            return Objects.hashCode(value);
-        }
-    }
-
-    // Define a static method to demonstrate Feet equality check
+    // Create a static method to demonstrate Feet equality check
     public static void demonstrateFeetEquality() {
         // Create two Feet objects with the same value
-        Feet feet1 = new Feet(1.0);
-        Feet feet2 = new Feet(1.0);
+        Length feet1 = new Length(1.0, Length.LengthUnit.FEET);
+        Length feet2 = new Length(1.0, Length.LengthUnit.FEET);
 
-        // Logic to check equality and print result
-        if (feet1.equals(feet2)) {
-            System.out.println("The two feet measurements are equal.");
-        } else {
-            System.out.println("The two feet measurements are not equal.");
-        }
+        // Call the generic method to check equality
+        demonstrateLengthEquality(feet1, feet2);
     }
 
-    // Defining a static method to demonstrate Inches equality check
+    // Create a static method to demonstrate Inches equality check
     public static void demonstrateInchesEquality() {
         // Create two Inches objects with the same value
-        Inches inches1 = new Inches(1.0);
-        Inches inches2 = new Inches(1.0);
+        Length inches1 = new Length(1.0, Length.LengthUnit.INCHES);
+        Length inches2 = new Length(1.0, Length.LengthUnit.INCHES);
 
-        // Logic to check equality and print result
-        if (inches1.equals(inches2)) {
-            System.out.println("The two inches measurements are equal.");
-        } else {
-            System.out.println("The two inches measurements are not equal.");
-        }
+        // Call the generic method to check equality
+        demonstrateLengthEquality(inches1, inches2);
     }
 
-    // Main method to demonstrate Inches equality check
+    // Create a static method to demonstrate Feet and Inches comparison
+    public static void demonstrateFeetInchesComparison() {
+        // Create a Feet object and an Inches object
+        Length feet = new Length(1.0, Length.LengthUnit.FEET);
+        Length inches = new Length(12.0, Length.LengthUnit.INCHES);
+
+        // Call the generic method to check equality
+        demonstrateLengthEquality(feet, inches);
+    }
+
+    // Main method to demonstrate Feet and Inches equality checks
+    // and comparison checks between Feet and Inches
     public static void main(String[] args) {
         demonstrateFeetEquality();
         demonstrateInchesEquality();
+        demonstrateFeetInchesComparison();
     }
 }

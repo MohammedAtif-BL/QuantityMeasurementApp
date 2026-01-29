@@ -33,76 +33,60 @@
  *
  */
 
-
+import com.bridgelabz.qmapp.Length;
+import com.bridgelabz.qmapp.QuantityMeasurementApp;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-import com.bridgelabz.qmapp.QuantityMeasurementApp.Feet;
-import com.bridgelabz.qmapp.QuantityMeasurementApp.Inches;
 
 public class QuantityMeasurementAppTest {
     @Test
-    public void testFeetEquality_SameValue() {
-        Feet feet1 = new Feet(1.0);
-        Feet feet2 = new Feet(1.0);
-        assertTrue(feet1.equals(feet2), "The two feet measurements should be equal.");
+    public void testFeetEquality() {
+        Length feet1 = new Length(1.0, Length.LengthUnit.FEET);
+        Length feet2 = new Length(1.0, Length.LengthUnit.FEET);
+        QuantityMeasurementApp.demonstrateLengthEquality(feet1, feet2);
+        assertEquals(QuantityMeasurementApp.demonstrateLengthEquality(feet1, feet2), true);
     }
 
     @Test
-    public void testFeetEquality_DifferentValue() {
-        Feet feet1 = new Feet(1.0);
-        Feet feet2 = new Feet(2.0);
-        assertFalse(feet1.equals(feet2), "The two feet measurements should not be equal.");
+    public void testInchesEquality() {
+        Length inches1 = new Length(1.0, Length.LengthUnit.INCHES);
+        Length inches2 = new Length(1.0, Length.LengthUnit.INCHES);
+        assertEquals(QuantityMeasurementApp.demonstrateLengthEquality(inches1, inches2), true);
     }
 
     @Test
-    public void testFeetEquality_NullComparison() {
-        Feet feet = new Feet(1.0);
-        assertFalse(feet.equals(null), "Feet measurement should not be equal to null.");
+    public void testFeetInchesComparison() {
+        Length feet = new Length(1.0, Length.LengthUnit.FEET);
+        Length inches = new Length(12.0, Length.LengthUnit.INCHES);
+        assertEquals(QuantityMeasurementApp.demonstrateLengthEquality(feet, inches), true);
     }
 
     @Test
-    public void testFeetEquality_DifferentClass() {
-        Feet feet = new Feet(1.0);
-        assertFalse(feet.equals(new Object()), "Feet measurement should not be equal to an object of a different class.");
+    public void testFeetInequality() {
+        Length feet1 = new Length(1.0, Length.LengthUnit.FEET);
+        Length feet2 = new Length(2.0, Length.LengthUnit.FEET);
+        assertEquals(QuantityMeasurementApp.demonstrateLengthEquality(feet1, feet2), false);
     }
 
     @Test
-    public void testFeetEquality_SameReference() {
-        Feet feet = new Feet(1.0);
-        assertTrue(feet.equals(feet), "The same feet measurement should be equal to itself.");
+    public void testInchesInequality() {
+        Length inches1 = new Length(12.0, Length.LengthUnit.INCHES);
+        Length inches2 = new Length(24.0, Length.LengthUnit.INCHES);
+        assertEquals(QuantityMeasurementApp.demonstrateLengthEquality(inches1, inches2), false);
     }
 
     @Test
-    public void testInchesEquality_SameValue() {
-        Inches inches1 = new Inches(1.0);
-        Inches inches2 = new Inches(1.0);
-        assertTrue(inches1.equals(inches2), "The two inches measurements should be equal.");
+    public void testCrossUnitInequality() {
+        Length feet = new Length(1.0, Length.LengthUnit.FEET);
+        Length inches = new Length(11.0, Length.LengthUnit.INCHES);
+        assertEquals(QuantityMeasurementApp.demonstrateLengthEquality(feet, inches), false);
     }
 
     @Test
-    public void testInchesEquality_DifferentValue() {
-        Inches inches1 = new Inches(1.0);
-        Inches inches2 = new Inches(2.0);
-        assertFalse(inches1.equals(inches2), "The two inches measurements should not be equal.");
-    }
-
-    @Test
-    public void testInchesEquality_NullComparison() {
-        Inches inches = new Inches(1.0);
-        assertFalse(inches.equals(null), "Inches measurement should not be equal to null.");
-    }
-
-    @Test
-    public void testInchesEquality_DifferentClass() {
-        Inches inches = new Inches(1.0);
-        String notInches = "Not an Inches object";
-        assertFalse(inches.equals(notInches), "Inches measurement should not be equal to an object of a different class.");
-    }
-
-    @Test
-    public void testInchesEquality_SameReference() {
-        Inches inches = new Inches(1.0);
-        assertTrue(inches.equals(inches), "The same inches measurement should be equal to itself.");
+    public void testMultipleFeetComparison() {
+        Length feet1 = new Length(2.0, Length.LengthUnit.FEET);
+        Length inches = new Length(24.0, Length.LengthUnit.INCHES);
+        assertEquals(QuantityMeasurementApp.demonstrateLengthEquality(feet1, inches), true);
     }
 }
