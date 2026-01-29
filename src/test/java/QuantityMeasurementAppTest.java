@@ -1,9 +1,12 @@
 /**
- * Test class for QuantityMeasurementAppUC1 - Feet and Inches measurement equality validation.
+ * Test class for QuantityMeasurementApp - Feet, Inches, Yards, Centimeters
+ * measurement equality validation.
  *
  * This test class validates the equals() method implementation for the Feet class
  * to ensure proper equality comparison between Feet objects based on their values.
- * In a similar manner tests can be created for Inches and other measurement units.
+ * In a similar manner tests are created for Inches, Yards, Centimeters and other
+ * measurement units. Also included are cross-unit comparison tests to validate
+ * equality between different measurement units (e.g., Feet vs Inches).
  *
  * Unit Testing Best Practices
  *    - One assertion per test (ideally)
@@ -32,6 +35,7 @@
  *    - Object comparison should handle null gracefully
  *
  */
+
 
 import com.bridgelabz.qmapp.Length;
 import com.bridgelabz.qmapp.QuantityMeasurementApp;
@@ -89,4 +93,87 @@ public class QuantityMeasurementAppTest {
         Length inches = new Length(24.0, Length.LengthUnit.INCHES);
         assertEquals(QuantityMeasurementApp.demonstrateLengthEquality(feet1, inches), true);
     }
+
+    @Test
+    public void yardEquals36Inches() {
+        Length a = new Length(1.0, Length.LengthUnit.YARDS);
+        Length b = new Length(36.0, Length.LengthUnit.INCHES);
+        assertTrue(a.equals(b));
+        assertTrue(QuantityMeasurementApp.demonstrateLengthEquality(a, b));
+    }
+
+    @Test
+    public void centimeterEquals39Point3701Inches() {
+        Length a = new Length(100.0, Length.LengthUnit.CENTIMETERS);
+        Length b = new Length(39.3701, Length.LengthUnit.INCHES);
+        assertTrue(QuantityMeasurementApp.demonstrateLengthEquality(a, b));
+    }
+
+    @Test
+    public void threeFeetEqualsOneYard() {
+        Length a = new Length(3.0, Length.LengthUnit.FEET);
+        Length b = new Length(1.0, Length.LengthUnit.YARDS);
+        assertTrue(QuantityMeasurementApp.demonstrateLengthEquality(a, b));
+    }
+
+    @Test
+    public void thirtyPoint48CmEqualsOneFoot() {
+        Length a = new Length(30.48, Length.LengthUnit.CENTIMETERS);
+        Length b = new Length(1.0, Length.LengthUnit.FEET);
+        assertTrue(QuantityMeasurementApp.demonstrateLengthEquality(a, b));
+    }
+
+    @Test
+    public void yardNotEqualToInches() {
+        Length a = new Length(2.0, Length.LengthUnit.YARDS);
+        Length b = new Length(36.0, Length.LengthUnit.INCHES);
+        assertFalse(QuantityMeasurementApp.demonstrateLengthEquality(a, b));
+    }
+
+    @Test
+    public void referenceEqualitySameObject() {
+        Length a = new Length(2.0, Length.LengthUnit.FEET);
+        Length b = a;
+        assertSame(a, b);
+        assertTrue(QuantityMeasurementApp.demonstrateLengthEquality(a, b));
+    }
+
+    @Test
+    public void equalsReturnsFalseForNull() {
+        Length a = new Length(1.0, Length.LengthUnit.INCHES);
+        Object obj = null;
+        assertFalse(a.equals(obj));
+    }
+
+    @Test
+    public void reflexiveSymmetricAndTransitiveProperty() {
+        Length a = new Length(36.0, Length.LengthUnit.INCHES);
+        Length b = new Length(1.0, Length.LengthUnit.YARDS);
+        Length c = new Length(3.0, Length.LengthUnit.FEET);
+        // reflexive
+        assertTrue(QuantityMeasurementApp.demonstrateLengthEquality(a, a));
+        // symmetric
+        assertTrue(QuantityMeasurementApp.demonstrateLengthEquality(a, b));
+        assertTrue(QuantityMeasurementApp.demonstrateLengthEquality(b, a));
+        // transitive
+        assertTrue(QuantityMeasurementApp.demonstrateLengthEquality(b, c));
+        assertTrue(QuantityMeasurementApp.demonstrateLengthEquality(a, c));
+    }
+
+    @Test
+    public void differentValuesSameUnitNotEqual() {
+        Length a = new Length(2.0, Length.LengthUnit.INCHES);
+        Length b = new Length(3.0, Length.LengthUnit.INCHES);
+        assertFalse(QuantityMeasurementApp.demonstrateLengthEquality(a, b));
+    }
+
+    @Test
+    public void crossUnitEqualityDemonstrateMethod() {
+        Length a = new Length(100.0, Length.LengthUnit.CENTIMETERS);
+        Length b = new Length(39.3701, Length.LengthUnit.INCHES);
+        assertTrue(QuantityMeasurementApp.demonstrateLengthEquality(a, b));
+    }
+
 }
+
+

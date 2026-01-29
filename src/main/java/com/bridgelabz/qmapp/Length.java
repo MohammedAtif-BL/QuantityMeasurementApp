@@ -28,7 +28,9 @@ public class Length {
     // are defined in terms of inches.
     public enum LengthUnit {
         FEET(12.0),
-        INCHES(1.0);
+        INCHES(1.0),
+        YARDS(36.0),
+        CENTIMETERS(0.393701);
 
         private final double conversionFactor;
 
@@ -47,9 +49,11 @@ public class Length {
         this.unit = unit;
     }
 
-    // Convert the length value to the base unit (inches)
+    // Convert the length value to the base unit (inches) and round off to two decimal places
     private double convertToBaseUnit() {
-        return value * unit.getConversionFactor();
+        // Conversion to base unit (inches) and round-off handling to two decimal places
+        double baseValue = value * unit.getConversionFactor();
+        return Math.round(baseValue * 100.0) / 100.0;
     }
 
     // Compare two Length objects for equality based on their values in the base unit
@@ -73,6 +77,14 @@ public class Length {
         Length length1 = new Length(1.0, LengthUnit.FEET);
         Length length2 = new Length(12.0, LengthUnit.INCHES);
         System.out.println("Are lengths equal? " + length1.equals(length2)); // Should print true
+
+        Length length3 = new Length(1.0, LengthUnit.YARDS);
+        Length length4 = new Length(36.0, LengthUnit.INCHES);
+        System.out.println("Are lengths equal? " + length3.equals(length4)); // Should print true
+
+        Length length5 = new Length(100.0, LengthUnit.CENTIMETERS);
+        Length length6 = new Length(39.3701, LengthUnit.INCHES);
+        System.out.println("Are lengths equal? " + length5.equals(length6)); // Should print true
     }
 }
 
